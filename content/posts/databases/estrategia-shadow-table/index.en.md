@@ -19,40 +19,36 @@ keywords:
 title: 'Zero Downtime Migrations: Shadow Table Strategy Explained'
 ---
 
-It's 2 AM, you're deploying a "simple" column type change to production, and the whole application is down because the table lock is taking forever. Your phone starts buzzing with angry Slack notifications, and you're trying to explain to your team why the "5-minute migration" has been running for 30 minutes.
+It's 2 AM. You're deploying a "simple" column type change to production, and the whole application is down because the table lock is taking forever. Your phone starts buzzing with angry Slack notifications, and you're trying to explain why the "5-minute migration" has been running for 30 minutes.
 
-## What's the Shadow Table Strategy?
+## What's the shadow table strategy?
 
-The shadow table strategy is like having a stunt double for your database table. Instead of modifying your original table directly (and potentially bringing your application to its knees), you create a ~~shadow clone~~ new table with the desired structure, gradually copy data over, and then perform a lightning-fast switcheroo.
+The shadow table strategy is like giving your database table a stunt double. Instead of modifying the original table directly (and locking your application while it runs), you create a ~~shadow clone~~ new table with the desired structure, copy data over gradually, and then switch tables.
 
-Here's the basic flow:
+The basic flow looks like this:
 
 {{< figure src="https://res.cloudinary.com/dwrscezd2/image/upload/v1751079950/coffee-bytes/shadow-table-explanation_gbdhc0.png" class="md-local-image" alt="Shadow table diagram"  width="996" height="612" >}}
 
-## What Problem Does This Solve?
+## What problem does this solve?
 
-Traditional *ALTER TABLE* operations can be absolute nightmares in production if you're dealing with websites that have billions of records. When you run something like *ALTER TABLE users MODIFY COLUMN id BIGINT*, most database engines will:
+Traditional *ALTER TABLE* operations can be painful in production when the table has billions of rows. When you run something like *ALTER TABLE users MODIFY COLUMN id BIGINT*, most database engines will:
 
 1. Lock the entire table for the duration of the operation
 2. Block all reads and writes while restructuring the table
 3. Take hours on tables with billions of rows
 4. Risk timeouts that leave your database in an inconsistent state
 
-The shadow table strategy breaks the [database migration]({{< ref path="/posts/go/migraciones-en-go-con-migrate/index.md" lang="en" >}}) into smaller chunks that don't require long-running locks. Your application stays online and you don't get notifications at 3 AM.
+The shadow table strategy breaks the [database migration]({{< ref path="/posts/go/migraciones-en-go-con-migrate/index.md" lang="en" >}}) into smaller chunks that don't require long-running locks. Your application stays online.
 
-### What about smaller tables
+### What about smaller tables?
 
-If your table doesn't have millions of rows and it's not critical that the database keeps running, you can always just send an email notifying your users that your app will be under maintenance for a short period.
+If your table doesn't have millions of rows and downtime is acceptable, you can put the app in maintenance mode and run the migration the simple way.
 
-I mean nobody is going to hate you if your furry images site is down for a couple of hours, put a "touch some grass" page and perform the migration, [don't obsess unnecessarily about your app's performance.]({{< ref path="/posts/opinion/la-obsesion-por-el-rendimiento-y-la-velocidad-en-programacion/index.md" lang="en" >}})
+If every second of downtime costs money, the shadow table approach is worth the extra work.
 
-However, if that's not the case and the business is losing money for every second that the database is locked...
+## Steps to perform a table modification using the shadow table strategy
 
-## Steps to Perform a Table Modification Using Shadow Table Strategy
-
-Let's walk through a real-world example where we need to change a user ID from INT to BIGINT because we're approaching the 2.1 billion limit.
-
-Stonks. Congratulations if you're the one running the show.
+Example: changing a user ID from `INT` to `BIGINT` because you're approaching the 2.1 billion limit.
 
 ### Step 1: Create the Shadow Table
 
@@ -79,9 +75,9 @@ CREATE INDEX idx_users_created_at ON users_new(created_at);
 
 {{< figure src="https://res.cloudinary.com/dwrscezd2/image/upload/v1751080652/coffee-bytes/shadow-table-sync_v7mgtq.png" class="md-local-image" alt="Sync both tables"  width="996" height="971" >}}
 
-You need to keep the shadow table in sync with the original while your application keeps running as if nothing were happening.
+You need to keep the shadow table in sync with the original while your application keeps running.
 
-Yes, you're duplicating writes and running two tables instead of one. There are two approaches:
+Yes, you're duplicating writes and running two tables instead of one. There are two common approaches:
 
 #### Use database triggers
 
@@ -139,9 +135,9 @@ def update_user(user_id, changes):
 
 {{< figure src="https://res.cloudinary.com/dwrscezd2/image/upload/v1751082296/coffee-bytes/shadow-table-copy-data_1_m2qwh7.png" class="md-local-image" alt="Copy data in batches"  width="1065" height="1639" >}}
 
-Now comes the bulk data migration. Never try to copy everything at once, that's a recipe for a digital hecatombe. That's the reason the [worker pool pattern]({{< ref path="/posts/software-architecture/el-patron-de-diseno-worker-pool-aprovechando-la-concurrencia-en-go/index.md" lang="en" >}}) exists.
+Now comes the bulk data migration. Don't copy everything in one query. That's why patterns like the [worker pool pattern]({{< ref path="/posts/software-architecture/el-patron-de-diseno-worker-pool-aprovechando-la-concurrencia-en-go/index.md" lang="en" >}}) exist.
 
-Make sure you have enough resources and consider doing this during low-traffic periods:
+Make sure you have enough resources, and consider doing this during low-traffic periods:
 
 ```sql
 -- Copy data in manageable batches to avoid long locks
@@ -171,7 +167,7 @@ END WHILE;
 
 {{< figure src="https://res.cloudinary.com/dwrscezd2/image/upload/v1751081576/coffee-bytes/shadow-table-copy-compare_2_lzbmok.png" class="md-local-image" alt="Compare data is the same in shadow table"  width="1065" height="591" >}}
 
-Before you make the switch, you better be damn sure everything copied correctly:
+Before you switch, make sure the data copied correctly:
 
 ```sql
 -- Check row counts match
@@ -189,9 +185,9 @@ SELECT * FROM users WHERE id IN (1, 1000, 50000) ORDER BY id;
 SELECT * FROM users_new WHERE id IN (1, 1000, 50000) ORDER BY id;
 ```
 
-### Step 5: The Great Switcheroo
+### Step 5: Switch the tables
 
-Here's where your heart rate spikes. The actual table swap should take milliseconds, like an ~~unnecessary~~ new shiny Rust library:
+This is the tense part. The actual table swap should take milliseconds:
 
 {{< figure src="https://res.cloudinary.com/dwrscezd2/image/upload/v1751081923/coffee-bytes/shadow-table-copy-switch_fck15s.png" class="md-local-image" alt="Switch from old table to shadow table"  width="1065" height="1100" >}}
 
@@ -210,16 +206,14 @@ RENAME TABLE users TO users_old, users_new TO users;
 COMMIT;
 ```
 
-### Step 6: Clean Up and Verify
-
-Clean up and ~~realize everything went wrong~~ celebrate.
+### Step 6: Clean up and verify
 
 ```sql
 -- Verify everything is working
 SELECT COUNT(*) FROM users;
 SELECT * FROM users LIMIT 5;
 
--- After you're confident everything works (give it a day or two, nevermind, maybe a couple of months)
+-- After you're confident everything works (give it a day or two, or a couple of months)
 DROP TABLE users_old;
 ```
 

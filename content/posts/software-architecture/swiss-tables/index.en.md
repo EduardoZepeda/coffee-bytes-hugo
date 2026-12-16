@@ -8,8 +8,8 @@ categories:
 - databases
 coverImage: "images/swiss-tables-programming.jpg"
 seo_title: "Swiss Tables Visual Demo: The Fastest Hashmap Explained "
-description: Deep dive into Swiss Tables, why they're fast, SIMD usage, metadata handling
-  and interactive visual simulator.
+description: How Swiss tables work, why they are fast, how SIMD and metadata help,
+  plus an interactive visual simulator.
 keyword: 'swiss tables'
 keywords:
 - 'big 0'
@@ -20,13 +20,13 @@ authors:
 - 'Eduardo Zepeda'
 ---
 
-## The hash map got a Swiss Army knife upgrade
+## A faster hash map design
 
-You've used hash maps before - get, set, maybe iterate. Most developers don't care how they work under the hood, and that's fine for high-level abstractions.
+You've used hash maps before: get, set, maybe iterate. Most developers don't need to care how they work under the hood.
 
 Recently, [Go switched its default hash map implementation from buckets to Swiss tables]({{< ref path="/posts/go/go-maps-o-diccionarios/index.md" lang="en" >}}) for better performance. The change already [saved companies hundreds of gigabytes of memory](https://www.datadoghq.com/blog/engineering/go-swiss-tables/).
 
-Swiss tables were created by a Google engineer. Google also created [Protocol Buffers and gRPC]({{< ref path="/posts/software-architecture/que-es-grpc-y-para-que-sirven-los-protobuffers/index.md" lang="en" >}}) and continues to improve performance in existing tools.
+Swiss tables were created by a Google engineer. The same company also created [Protocol Buffers and gRPC]({{< ref path="/posts/software-architecture/que-es-grpc-y-para-que-sirven-los-protobuffers/index.md" lang="en" >}}).
 
 ```javascript
 hashmap.get("key")
@@ -39,7 +39,7 @@ hashmap["key"] = value
 
 {{<ad0>}}
 
-## What's the idea behind Swiss tables? Metadata
+## The idea behind Swiss tables: metadata
 
 Traditional open-addressing hash maps store key-value pairs in one array. When inserting, you hash the key to find a home slot. If it's taken, you probe for the next available slot.
 
@@ -62,7 +62,7 @@ Swiss tables solve this with a separate metadata array. For each slot in the mai
 | Full                | 0           | 0x3A  |       |       |       |       |       |       |
 | Deleted             | 1           | 1     | 1     | 1     | 1     | 1     | 1     | 0     |
 
-This is a big improvement. To check if a slot might contain a key, you can look at the metadata first without touching the main data array. That saves memory accesses and improves performance.
+To check if a slot might contain a key, the map can look at the metadata first without touching the main data array. That saves memory accesses.
 
 {{< reactApp id="app-swiss-table" >}}
 
@@ -97,7 +97,7 @@ h1 selects the initial group. h2 tells the map which of the 8 or 16 slots in tha
 
 The CPU loads all metadata bytes from the block at once. Using SIMD (Single Instruction, Multiple Data), it compares the 7-bit h2 fingerprint from the key against every slot's metadata simultaneously. It checks: is the slot occupied, and does the fingerprint match?
 
-This produces a bitmask of candidate slots - all in one CPU operation. Only those slots might contain the key; others are ruled out immediately.
+This produces a bitmask of candidate slots in one CPU operation. Only those slots might contain the key. The rest are ruled out immediately.
 
 {{<ad3>}}
 

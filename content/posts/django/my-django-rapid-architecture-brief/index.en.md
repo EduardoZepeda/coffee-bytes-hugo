@@ -20,15 +20,15 @@ authors:
 - 'Eduardo Zepeda'
 ---
 
-I came across "[Django Rapid Architecture](https://www.reddit.com/r/django/comments/1pko7q6/django_rapid_architecture_a_guide_to_structuring/)" on Reddit - a short document with guidelines for structuring Django projects. Since I like Django and consider it [one of the best tools available]({{< ref path="/posts/django/por-que-deberias-usar-django-framework/index.md" lang="en" >}}), I read it and summarized it here.
+I came across "[Django Rapid Architecture](https://www.reddit.com/r/django/comments/1pko7q6/django_rapid_architecture_a_guide_to_structuring/)" on Reddit, a short document with guidelines for structuring Django projects. Since I like Django and consider it [one of the best tools available]({{< ref path="/posts/django/por-que-deberias-usar-django-framework/index.md" lang="en" >}}), I read it and summarized it here.
 
 Django Rapid Architecture is a collection of patterns and idioms for building maintainable Django codebases. According to the author, it's based on 15+ years of experience across 100+ production projects.
 
 ## What's wrong with Django's default architecture?
 
-According to the author, Django apps are designed for reusable components, not project-specific business logic. Forcing everything into apps creates inflexibility: [migrations]({{< ref path="/posts/go/migraciones-en-go-con-migrate/index.md" lang="en" >}}) lock early boundary decisions, making flexible refactoring harder as projects evolve.
+According to the author, Django apps are designed for reusable components, not project-specific business logic. Forcing everything into apps creates inflexibility: [migrations]({{< ref path="/posts/go/migraciones-en-go-con-migrate/index.md" lang="en" >}}) lock early boundary decisions, which makes refactoring harder as the project evolves.
 
-Apps also favor "vertical encapsulation" - grouping views and models by feature. For real-world systems with interconnected business domains and interfaces, this doesn't fit well.
+Apps also favor "vertical encapsulation": grouping views and models by feature. For systems with interconnected business domains and interfaces, that structure can get in the way.
 
 ### How to structure projects with Django Rapid Architecture?
 
