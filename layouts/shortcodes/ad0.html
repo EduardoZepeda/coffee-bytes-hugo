@@ -1,6 +1,5 @@
 {{ if and (not (.Site.Params.latte.HideAds)) (and .Site.Params.GoogleAdSenseClient hugo.IsProduction) }}
 
-
 <div class="google-ads-container-{{.Site.Params.adSlots.slot0}}">
   <ins class="adsbygoogle"
       style="display:block; text-align:center;"
@@ -15,7 +14,11 @@
 
 {{ else }}
 
+{{ if not (.Site.Params.latte.HideAds)}}
+
 <div class="google-ads-container-{{.Site.Params.adSlots.slot0}}"></div>
+
+{{ end }}
 
 {{ end }}
 
@@ -44,4 +47,3 @@
     }
   }
 </style>
-

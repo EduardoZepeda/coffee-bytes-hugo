@@ -15,7 +15,11 @@
 
 {{ else }}
 
+{{ if not (.Site.Params.latte.HideAds)}}
+
 <div class="google-ads-container-{{.Site.Params.adSlots.slot1}}"></div>
+
+{{ end }}
 
 {{ end }}
 

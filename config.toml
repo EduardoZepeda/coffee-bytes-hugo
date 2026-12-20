@@ -83,7 +83,7 @@ slot1 = "1124666671"
 slot2 = "5272667386"
 slot3 = "8811585000"
 [languages.en.params.latte]
-HideAds = false
+HideAds = true
 disablesearch = false
 followDescription = "there is a way to get free $200 USD on Digital Ocean (One of the best hosting providers) as a new user? Interested?<div class='prePostAffiliate'><a rel='nofollow' class='affiliate-link affiliate-link-button affiliate-link-button-lg affiliate-shadow' href='https://m.do.co/c/a22240ebb8e7'>Go to Digital Ocean</a></div>"
 followRequestDelay = -1
@@ -172,7 +172,7 @@ slot1 = "1124666671"
 slot2 = "5272667386"
 slot3 = "8811585000"
 [languages.es.params.latte]
-HideAds = false
+HideAds = true
 disablesearch = false
 followDescription = "existe una manera de obtener $200 USD totalmente gratis en Digital Ocean (uno de los mejores proveedores de hosting). ¿Te interesa saber como? <div class='prePostAffiliate'><a rel='nofollow' class='affiliate-link affiliate-link-button affiliate-link-button-lg affiliate-shadow' href='https://m.do.co/c/a22240ebb8e7'>Entrar a Digital Ocean</a></div>"
 followRequestDelay = -1
