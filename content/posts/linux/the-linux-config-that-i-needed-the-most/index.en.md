@@ -1,6 +1,8 @@
 ---
+aliases:
+  - /en/linux/the-linux-config-that-i-needed-the-most-but-did-not-know/
 date: '2026-12-18T23:20:12-06:00'
-title: 'The Linux Config That I Needed the Most But Did Not Know'
+title: 'The Linux Config That I Needed the Most But I Did Not Know'
 categories:
 - linux
 - opinion
