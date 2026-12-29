@@ -119,7 +119,7 @@ clear
 
 ## pwd
 
-From the acronym "_Print Working Directory_", which means "print the working directory", this command prints the directory from where we are executing it.
+From the acronym "_Print Working Directory_", this command prints the directory from where we are executing it.
 
 ```bash
 pwd
