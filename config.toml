@@ -260,3 +260,6 @@ pagerSize = 9
 [services]
   [services.googleAnalytics]
     id = "G-P84BC2GXX4"
+
+[markup.goldmark.extensions.typographer]
+    disable = true
