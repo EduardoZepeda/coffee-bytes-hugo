@@ -51,6 +51,8 @@ University wasn't for me. It felt slow, boring, and overly bureaucratic. Knowing
 
 One afternoon, I was researching the Japanese band [Supercell](https://www.supercell.jp/#?). They were unusual - their vocalist was a computer program called Vocaloid. It used [Saki Fujita](https://en.wikipedia.org/wiki/Saki_Fujita/#?)'s voice to create a virtual singer, Miku Hatsune. Users could use her voice to sing their own lyrics with custom melodies and rhythms.
 
+{{< figure src="https://res.cloudinary.com/dwrscezd2/image/upload/v1798653476/coffee-bytes/miku_vocaloid_niji_guitar_lqpl6i.webp" class="md-local-image" alt="Miku Hatsune Generated with Niji" caption="Miku Hatsune Generated with Niji"  width="1200" height="673" >}}
+
 The more I learned about it, the more fascinated I was. The people behind Vocaloid were giving a voice to artists who wouldn't otherwise have one. In that moment, I realized the potential of code. I wanted to do the same - use computers and code to create things.
 
 {{< figure src="images/FiguraDeMikuHatsune.jpg" class="md-local-image" alt="Miku Hatsune plastic figure" caption="Miku Hatsune plastic figure. Image credits to 南menghua https://pixabay.com/es/users/%E5%8D%97menghua-19298964/"  width="1280" height="853" >}}

@@ -59,6 +59,8 @@ Terminé la carrera y **me gradué entre los tres mejores promedios de la genera
 
 Una tarde investigaba sobre una banda japonesa llamada [Supercell](https://www.supercell.jp/#?) en internet. Supercell era una banda bastante peculiar, su vocalista era un programa de computadora llamado Vocaloid, un software que tomaba prestada la voz de [Saki Fujita](https://en.wikipedia.org/wiki/Saki_Fujita/#?) para crear una cantante virtual, llamada Miku Hatsune. Vocaloid permitía a sus usuarios utilizar a Miku Hatsune como su vocalista personal, modulando los tonos, tiempos y sílabas.
 
+{{< figure src="https://res.cloudinary.com/dwrscezd2/image/upload/v1798653476/coffee-bytes/miku_vocaloid_niji_guitar_lqpl6i.webp" class="md-local-image" alt="Miku Hatsune Generada con Niji" caption="Miku Hatsune Generada con Niji"  width="1200" height="673" >}}
+
 Mientras más leía sobre Miku Hatsune más quería saber, estaba estupefacto; la compañía que había programado a Vocaloid estaba, literalmente, dándoles una voz a todos aquellos artistas que, por una u otra razón, no contaban con una voz que le diera vida a sus letras. En ese momento entendí el verdadero potencial que tenía el código y me dije: "yo también quiero usar las computadoras y el código para crear".
 
 {{< figure src="images/FiguraDeMikuHatsune.jpg" class="md-local-image" alt="Figura de plástico de Miku Hatsune" caption="Figura de plástico de Miku Hatsune. Créditos de la imagen a 南menghua https://pixabay.com/es/users/%E5%8D%97menghua-19298964/"  width="1280" height="853" >}}
